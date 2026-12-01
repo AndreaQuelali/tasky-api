@@ -18,6 +18,13 @@ services:
       timeout: 3s
       retries: 10
 
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
   api:
     build: .
     restart: unless-stopped
@@ -26,6 +33,10 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      # Define JWT_SIGNING_KEY (mínimo 32 caracteres) en tu entorno o en un archivo .env no versionado.
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?Define JWT_SIGNING_KEY}
+      Email__Host: mailpit
+      Email__Port: "1025"
       ConnectionStrings__Postgres: Host=db;Port=5432;Database=${POSTGRES_DB:-tasky};Username=${POSTGRES_USER:-tasky};Password=${POSTGRES_PASSWORD:-tasky}
       Cors__AllowedOrigins__0: http://localhost:5173
     ports:
