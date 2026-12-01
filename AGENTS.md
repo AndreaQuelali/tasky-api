@@ -19,6 +19,8 @@ Antes de dar un cambio por terminado, ejecuta `dotnet build` y `dotnet test`. En
 .NET 10 (LTS) · ASP.NET Core Web API · EF Core + PostgreSQL (Npgsql) · Serilog · OpenAPI · xUnit.
 Previsto: ASP.NET Core Identity + JWT (refresh token en cookie HttpOnly), SignalR, FluentValidation, Testcontainers.
 
+Autenticación implementada (spec 001): Identity + JWT + refresh token en cookie HttpOnly, FluentValidation, rate limiting y MailKit. Los tests de integración usan Testcontainers y **requieren Docker en ejecución**. Variables: `Jwt__SigningKey` (obligatoria, vía user-secrets o entorno), `Email__*`, `Web__BaseUrl`; en desarrollo los correos llegan a Mailpit (http://localhost:8025).
+
 ## Arquitectura
 
 Solución por capas en `src/`. Las dependencias van solo hacia adentro:
