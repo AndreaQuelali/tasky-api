@@ -52,6 +52,25 @@ dotnet run --project src/Tasky.Api
 
 Para levantar todo en contenedores: `docker compose up --build`.
 
+## Autenticación
+
+Endpoints bajo `/api/auth`: `register`, `login`, `refresh`, `logout`, `me`, `forgot-password` y `reset-password` (ver `specs/001-autenticacion.md`). Access token JWT de 15 minutos y refresh token rotativo en la cookie HttpOnly `tasky_refresh`.
+
+Configuración (nunca versiones la clave):
+
+```bash
+dotnet user-secrets set "Jwt:SigningKey" "<mínimo 32 caracteres>" --project src/Tasky.Api
+```
+
+| Variable | Descripción |
+|---|---|
+| `Jwt__SigningKey` | Clave HS256 (≥ 32 bytes). Obligatoria; con Docker Compose se toma de `JWT_SIGNING_KEY`. |
+| `Jwt__Issuer`, `Jwt__Audience`, `Jwt__AccessTokenMinutes`, `Jwt__RefreshTokenDays` | Opcionales (ver `appsettings.json`). |
+| `Email__Host`, `Email__Port`, `Email__From` | SMTP para el correo de recuperación. |
+| `Web__BaseUrl` | URL de tasky-web para el enlace de recuperación. |
+
+En desarrollo, `docker compose up -d db mailpit` levanta PostgreSQL y Mailpit (SMTP 1025, correos en http://localhost:8025). Las migraciones se aplican solas solo en `Development`.
+
 ## Tests
 
 ```bash

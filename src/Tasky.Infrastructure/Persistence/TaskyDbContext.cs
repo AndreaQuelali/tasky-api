@@ -1,12 +1,21 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Tasky.Domain.Auth;
+using Tasky.Infrastructure.Auth;
 
 namespace Tasky.Infrastructure.Persistence;
 
-public sealed class TaskyDbContext(DbContextOptions<TaskyDbContext> options) : DbContext(options)
+public sealed class TaskyDbContext(DbContextOptions<TaskyDbContext> options)
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options)
 {
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
     {
+        base.OnModelCreating(builder);
+
         // Carga todas las IEntityTypeConfiguration<T> de este ensamblado.
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(TaskyDbContext).Assembly);
+        builder.ApplyConfigurationsFromAssembly(typeof(TaskyDbContext).Assembly);
     }
 }
